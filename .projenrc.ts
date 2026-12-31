@@ -1,6 +1,6 @@
 import { ProjenStruct, Struct } from "@mrgrain/jsii-struct-builder";
-import { ReleasableCommits, awscdk } from "projen";
-import { GithubCredentials } from "projen/lib/github";
+import { JsonPatch, ReleasableCommits, awscdk } from "projen";
+import { GithubCredentials, PullRequestLintTrigger } from "projen/lib/github";
 import { NodePackageManager, NpmAccess, ProseWrap, UpgradeDependenciesSchedule } from "projen/lib/javascript";
 
 const project = new awscdk.AwsCdkConstructLibrary({
@@ -15,6 +15,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
   majorVersion: 1,
 
   projenrcTs: true,
+  pnpmVersion: "10.34.9",
+  jsiiVersion: "~6.0.0",
+  typescriptVersion: "~6.0.0",
 
   packageManager: NodePackageManager.PNPM,
   workflowNodeVersion: "24",
@@ -22,6 +25,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
 
   githubOptions: {
     projenCredentials: GithubCredentials.fromApp(),
+    pullRequestLintOptions: { trigger: PullRequestLintTrigger.PULL_REQUEST },
   },
 
   autoApproveUpgrades: true,
@@ -33,7 +37,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   releasableCommits: ReleasableCommits.featuresAndFixes(), // don't release "chore" commits
   npmAccess: NpmAccess.PUBLIC,
   npmTrustedPublishing: true,
-  python: {
+  publishToPypi: {
     distName: "cdk-circleci-oidc",
     module: "cdk_circleci_oidc",
     trustedPublishing: true,
@@ -64,5 +68,9 @@ const project = new awscdk.AwsCdkConstructLibrary({
 new ProjenStruct(project, { name: "RoleProps", filePath: "src/generated/IamRoleProps.ts" }).mixin(
   Struct.fromFqn("aws-cdk-lib.aws_iam.RoleProps").omit("assumedBy").withoutDeprecated(),
 );
+
+project.github
+  ?.tryFindWorkflow("auto-approve")
+  ?.file?.patch(JsonPatch.move("/on/pull_request_target", "/on/pull_request"));
 
 project.synth();

@@ -4,7 +4,7 @@
 
 ### CircleCiOidcProvider <a name="CircleCiOidcProvider" id="@blimmer/cdk-circleci-oidc.CircleCiOidcProvider"></a>
 
-- *Implements:* <a href="#@blimmer/cdk-circleci-oidc.ICircleCiOidcProvider">ICircleCiOidcProvider</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.IInspectable, <a href="#@blimmer/cdk-circleci-oidc.ICircleCiOidcProvider">ICircleCiOidcProvider</a>
 
 This construct creates a CircleCI ODIC provider to allow AWS access from CircleCI jobs.
 
@@ -795,6 +795,8 @@ The CloudFormation resource type name for this resource class.
 ---
 
 ### CircleCiOidcRole <a name="CircleCiOidcRole" id="@blimmer/cdk-circleci-oidc.CircleCiOidcRole"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.IResource, aws-cdk-lib.aws_iam.IRole, aws-cdk-lib.aws_iam.IGrantable, aws-cdk-lib.aws_iam.IPrincipal, aws-cdk-lib.aws_iam.IIdentity
 
 Define an IAM Role that can be assumed by a CircleCI Job via the CircleCI OpenID Connect Identity Provider.
 
